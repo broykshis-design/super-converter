@@ -6,10 +6,17 @@
 <title>Super Converter PRO</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#1e293b 0%,#0f172a 100%);color:#f8fafc;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
-.app{background:rgba(30,41,59,.85);backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.2);border-radius:24px;width:100%;max-width:460px;padding:24px;box-shadow:0 25px 50px rgba(0,0,0,.5);overflow:hidden}
-h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:18px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#1e293b 0%,#0f172a 100%);color:#f8fafc;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px;transition:background .35s ease}
+.app{background:rgba(15,23,42,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:24px;width:100%;max-width:460px;padding:24px;box-shadow:0 25px 50px rgba(0,0,0,.55);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+h1{font-size:20px;font-weight:800;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:11px;color:#94a3b8;margin-top:2px}
+.tbox{display:flex;align-items:center;gap:5px;background:rgba(15,23,42,.75);padding:5px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.12);flex-shrink:0}
+.dot{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);cursor:pointer;transition:transform .15s;padding:0}
+.dot:hover,.dot.active{transform:scale(1.22);border-color:#fff}
+.pick{width:18px;height:18px;border:none;background:none;cursor:pointer;padding:0}
+.pick::-webkit-color-swatch-wrapper{padding:0}
+.pick::-webkit-color-swatch{border:1.5px solid rgba(255,255,255,.6);border-radius:50%}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none}
 .tabs:active{cursor:grabbing}
 .tabs::-webkit-scrollbar{height:4px}
@@ -19,143 +26,60 @@ h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px;background
 .tab.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8;box-shadow:0 4px 12px rgba(56,189,248,.35)}
 .box{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-input{width:100%;background:none;border:none;color:#fff;font-size:24px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
+input[type=text]{width:100%;background:none;border:none;color:#fff;font-size:24px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
 select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:700;outline:none;cursor:pointer;max-width:165px}
-.swap-wrap{display:flex;justify-content:center;margin:-6px 0 6px;position:relative;z-index:2}
-.swap{width:38px;height:38px;border-radius:50%;background:#38bdf8;color:#0f172a;border:none;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(56,189,248,.4);transition:.2s}
-.swap:active{transform:rotate(180deg) scale(.9)}
-.res-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #1e293b}
+.sw-w{display:flex;justify-content:center;margin:-6px 0 6px;position:relative;z-index:2}
+.sw{width:38px;height:38px;border-radius:50%;background:#38bdf8;color:#0f172a;border:none;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(56,189,248,.4);transition:.2s}
+.sw:active{transform:rotate(180deg) scale(.9)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #1e293b}
 .hint{font-size:11px;color:#64748b}
 .copy{background:#1e293b;color:#38bdf8;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
 .copy:active{background:#38bdf8;color:#0f172a}
-.all-list{margin-top:16px;background:rgba(15,23,42,.6);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.05)}
-.all-title{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;font-weight:700}
-.all-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
-.all-item:last-child{border:none}
-.all-val{font-weight:700;color:#e2e8f0;font-variant-numeric:tabular-nums}
+.alist{margin-top:16px;background:rgba(15,23,42,.6);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.05)}
+.atitle{font-size:11px;color:#94a3b8;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.aitem{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
+.aitem:last-child{border:none}
+.aval{font-weight:700;color:#e2e8f0;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 <div class="app">
-<h1>SUPER CONVERTER</h1>
-<p class="sub" id="subStatus">Актуальные курсы НБРБ + перевод величин</p>
+<div class="top">
+<div><h1>SUPER CONVERTER</h1><p class="sub" id="sub">Курсы НБРБ + величины</p></div>
+<div class="tbox" title="Цвет фона">
+<button class="dot" style="background:#0f172a" onclick="setBg('default',this)"></button>
+<button class="dot" style="background:#ef4444" onclick="setBg('#ef4444',this)"></button>
+<button class="dot" style="background:#f97316" onclick="setBg('#f97316',this)"></button>
+<button class="dot" style="background:#eab308" onclick="setBg('#eab308',this)"></button>
+<button class="dot" style="background:#22c55e" onclick="setBg('#22c55e',this)"></button>
+<button class="dot" style="background:#06b6d4" onclick="setBg('#06b6d4',this)"></button>
+<button class="dot" style="background:#3b82f6" onclick="setBg('#3b82f6',this)"></button>
+<button class="dot" style="background:#a855f7" onclick="setBg('#a855f7',this)"></button>
+<input type="color" class="pick" value="#ec4899" oninput="setBg(this.value)">
+</div>
+</div>
 <div class="tabs" id="tabs"></div>
-<div class="box">
-<div class="row">
-<input type="text" id="inVal" value="10" placeholder="0" oninput="calc()">
-<select id="fromSel" onchange="calc()"></select>
-</div>
-</div>
-<div class="swap-wrap"><button class="swap" onclick="swapUnits()" title="Поменять местами">⇅</button></div>
-<div class="box">
-<div class="row">
-<input type="text" id="outVal" readonly value="0">
-<select id="toSel" onchange="calc()"></select>
-</div>
-<div class="res-foot">
-<span class="hint" id="rateHint">1 = 1</span>
-<button class="copy" id="copyBtn" onclick="copyRes()">Скопировать</button>
-</div>
-</div>
-<div class="all-list">
-<div class="all-title">Во всех единицах сразу:</div>
-<div id="allGrid"></div>
-</div>
+<div class="box"><div class="row"><input type="text" id="inV" value="10" placeholder="0" oninput="calc()"><select id="fS" onchange="calc()"></select></div></div>
+<div class="sw-w"><button class="sw" onclick="swap()">⇅</button></div>
+<div class="box"><div class="row"><input type="text" id="outV" readonly value="0"><select id="tS" onchange="calc()"></select></div><div class="foot"><span class="hint" id="hint">1 = 1</span><button class="copy" id="cBtn" onclick="cp()">Скопировать</button></div></div>
+<div class="alist"><div class="atitle">Во всех единицах сразу:</div><div id="allG"></div></div>
 </div>
 <script>
-const data={
-currency:{name:"💱 Валюты",units:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.0221},EUR:{n:"EUR (Евро)",r:3.2985},RUB:{n:"RUB (Рос. руб)",r:0.036621},PLN:{n:"PLN (Злотые)",r:0.74133}}},
-memory:{name:"💾 Память",units:{B:{n:"Байт (B)",r:1},KB:{n:"Килобайт (KB)",r:1024},MB:{n:"Мегабайт (MB)",r:1048576},GB:{n:"Гигабайт (GB)",r:1073741824},TB:{n:"Терабайт (TB)",r:1099511627776}}},
-length:{name:"📏 Длина",units:{mm:{n:"Миллиметры",r:0.001},cm:{n:"Сантиметры",r:0.01},m:{n:"Метры",r:1},km:{n:"Километры",r:1000},in:{n:"Дюймы (in)",r:0.0254},ft:{n:"Футы (ft)",r:0.3048},mi:{n:"Мили (mi)",r:1609.34}}},
-weight:{name:"⚖️ Вес",units:{g:{n:"Граммы",r:0.001},kg:{n:"Килограммы",r:1},t:{n:"Тонны",r:1000},lb:{n:"Фунты (lb)",r:0.453592},oz:{n:"Унции (oz)",r:0.0283495}}},
-speed:{name:"🚀 Скорость",units:{ms:{n:"м/с",r:1},kmh:{n:"км/ч",r:0.277778},mph:{n:"миль/ч (mph)",r:0.44704},kn:{n:"Узлы",r:0.514444}}},
-num:{name:"💻 Код (IT)",special:true,units:{dec:{n:"Десятичная (10)",b:10},bin:{n:"Двоичная (2)",b:2},hex:{n:"Шестнадцат. (16)",b:16},oct:{n:"Восьмерич. (8)",b:8}}}
-};
-
-let curCat='currency';
-const tabsEl=document.getElementById('tabs'),fromS=document.getElementById('fromSel'),toS=document.getElementById('toSel'),inV=document.getElementById('inVal'),outV=document.getElementById('outVal'),hint=document.getElementById('rateHint'),allG=document.getElementById('allGrid'),subEl=document.getElementById('subStatus');
-
-// Автоматическая загрузка свежих курсов из API Нацбанка РБ
-async function updateLiveRates(){
-try{
-const res=await fetch('https://nbrb.by');
-if(!res.ok)return;
-const rates=await res.json();
-rates.forEach(item=>{
-if(data.currency.units[item.Cur_Abbreviation]){
-data.currency.units[item.Cur_Abbreviation].r=item.Cur_OfficialRate/item.Cur_Scale;
-}
-});
-subEl.textContent='Курсы обновлены онлайн по НБРБ';
-if(curCat==='currency')calc();
-}catch(e){}
-}
-
-tabsEl.addEventListener('wheel',e=>{if(e.deltaY!==0){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}});
-let isDown=false,startX,scrollL;
-tabsEl.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-tabsEl.offsetLeft;scrollL=tabsEl.scrollLeft});
-tabsEl.addEventListener('mouseleave',()=>isDown=false);
-tabsEl.addEventListener('mouseup',()=>isDown=false);
-tabsEl.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-tabsEl.offsetLeft;tabsEl.scrollLeft=scrollL-(x-startX)*1.5});
-
-function init(){
-tabsEl.innerHTML=Object.keys(data).map(k=>`<button class="tab ${k===curCat?'active':''}" onclick="setCat('${k}')">${data[k].name}</button>`).join('');
-loadUnits();
-}
-
-function setCat(k){
-curCat=k;
-inV.value=k==='num'?'255':'10';
-init();
-}
-
-function loadUnits(){
-const u=data[curCat].units,keys=Object.keys(u);
-const opts=keys.map(k=>`<option value="${k}">${u[k].n}</option>`).join('');
-fromS.innerHTML=opts;toS.innerHTML=opts;
-if(keys.length>1)toS.selectedIndex=1;
-calc();
-}
-
-function swapUnits(){
-const t=fromS.value;fromS.value=toS.value;toS.value=t;calc();
-}
-
-function fmt(n){
-if(isNaN(n)||!isFinite(n)||n===0)return'0';
-if(Math.abs(n)>=1e12||(Math.abs(n)>0&&Math.abs(n)<0.01))return n.toExponential(2);
-return Number(n.toFixed(2)).toString();
-}
-
-function calc(){
-const cat=data[curCat],f=fromS.value,t=toS.value;
-if(cat.special){
-const raw=inV.value.trim();
-const num=parseInt(raw,cat.units[f].b);
-if(isNaN(num)){outV.value='Ошибка';allG.innerHTML='';return}
-outV.value=num.toString(cat.units[t].b).toUpperCase();
-hint.textContent=`Основание ${cat.units[f].b} → ${cat.units[t].b}`;
-allG.innerHTML=Object.keys(cat.units).map(k=>`<div class="all-item"><span>${cat.units[k].n}</span><span class="all-val">${num.toString(cat.units[k].b).toUpperCase()}</span></div>`).join('');
-return;
-}
-const val=parseFloat(inV.value.replace(',','.'));
-if(isNaN(val)){outV.value='0';allG.innerHTML='';return}
-const base=val*cat.units[f].r;
-const res=base/cat.units[t].r;
-outV.value=fmt(res);
-const oneRate=cat.units[f].r/cat.units[t].r;
-hint.textContent=`1 ${f} = ${fmt(oneRate)} ${t}`;
-allG.innerHTML=Object.keys(cat.units).map(k=>`<div class="all-item"><span>${cat.units[k].n}</span><span class="all-val">${fmt(base/cat.units[k].r)}</span></div>`).join('');
-}
-
-function copyRes(){
-navigator.clipboard.writeText(outV.value);
-const btn=document.getElementById('copyBtn');
-btn.textContent='Скопировано!';
-setTimeout(()=>btn.textContent='Скопировать',1200);
-}
-init();
-updateLiveRates();
+const D={currency:{n:"💱 Валюты",u:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.0221},EUR:{n:"EUR (Евро)",r:3.2985},RUB:{n:"RUB (Рос. руб)",r:0.036621},PLN:{n:"PLN (Злотые)",r:0.74133}}},memory:{n:"💾 Память",u:{B:{n:"Байт (B)",r:1},KB:{n:"Килобайт (KB)",r:1024},MB:{n:"Мегабайт (MB)",r:1048576},GB:{n:"Гигабайт (GB)",r:1073741824},TB:{n:"Терабайт (TB)",r:1099511627776}}},length:{n:"📏 Длина",u:{mm:{n:"Миллиметры",r:0.001},cm:{n:"Сантиметры",r:0.01},m:{n:"Метры",r:1},km:{n:"Километры",r:1000},in:{n:"Дюймы (in)",r:0.0254},ft:{n:"Футы (ft)",r:0.3048},mi:{n:"Мили (mi)",r:1609.34}}},weight:{n:"⚖️ Вес",u:{g:{n:"Граммы",r:0.001},kg:{n:"Килограммы",r:1},t:{n:"Тонны",r:1000},lb:{n:"Фунты (lb)",r:0.453592},oz:{n:"Унции (oz)",r:0.0283495}}},speed:{n:"🚀 Скорость",u:{ms:{n:"м/с",r:1},kmh:{n:"км/ч",r:0.277778},mph:{n:"миль/ч (mph)",r:0.44704},kn:{n:"Узлы",r:0.514444}}},num:{n:"💻 Код (IT)",sp:1,u:{dec:{n:"Десятичная (10)",b:10},bin:{n:"Двоичная (2)",b:2},hex:{n:"Шестнадцат. (16)",b:16},oct:{n:"Восьмерич. (8)",b:8}}}};
+let cat='currency',dn=false,sx,sl;
+const tb=document.getElementById('tabs'),fs=document.getElementById('fS'),ts=document.getElementById('tS'),iv=document.getElementById('inV'),ov=document.getElementById('outV'),ht=document.getElementById('hint'),ag=document.getElementById('allG'),sb=document.getElementById('sub');
+function setBg(c,el){document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));if(el)el.classList.add('active');document.body.style.background=c==='default'?'radial-gradient(circle at top,#1e293b 0%,#0f172a 100%)':`radial-gradient(circle at top,${c} 0%,#090d16 95%)`;localStorage.setItem('cBg',c)}
+if(localStorage.getItem('cBg'))setBg(localStorage.getItem('cBg'));
+async function rates(){try{const r=await fetch('https://nbrb.by');if(!r.ok)return;const j=await r.json();j.forEach(i=>{if(D.currency.u[i.Cur_Abbreviation])D.currency.u[i.Cur_Abbreviation].r=i.Cur_OfficialRate/i.Cur_Scale});sb.textContent='Курсы обновлены по НБРБ';if(cat==='currency')calc()}catch(e){}}
+tb.onwheel=e=>{if(e.deltaY!==0){e.preventDefault();tb.scrollLeft+=e.deltaY}};
+tb.onmousedown=e=>{dn=true;sx=e.pageX-tb.offsetLeft;sl=tb.scrollLeft};tb.onmouseleave=()=>dn=false;tb.onmouseup=()=>dn=false;tb.onmousemove=e=>{if(!dn)return;e.preventDefault();tb.scrollLeft=sl-(e.pageX-tb.offsetLeft-sx)*1.5};
+function init(){tb.innerHTML=Object.keys(D).map(k=>`<button class="tab ${k===cat?'active':''}" onclick="setC('${k}')">${D[k].n}</button>`).join('');const u=D[cat].u,ks=Object.keys(u),op=ks.map(k=>`<option value="${k}">${u[k].n}</option>`).join('');fs.innerHTML=op;ts.innerHTML=op;if(ks.length>1)ts.selectedIndex=1;calc()}
+function setC(k){cat=k;iv.value=k==='num'?'255':'10';init()}
+function swap(){const t=fs.value;fs.value=ts.value;ts.value=t;calc()}
+function fmt(n){if(isNaN(n)||!isFinite(n)||n===0)return'0';if(Math.abs(n)>=1e12||(Math.abs(n)>0&&Math.abs(n)<0.01))return n.toExponential(2);return Number(n.toFixed(2)).toString()}
+function calc(){const c=D[cat],f=fs.value,t=ts.value;if(c.sp){const num=parseInt(iv.value.trim(),c.u[f].b);if(isNaN(num)){ov.value='Ошибка';ag.innerHTML='';return}ov.value=num.toString(c.u[t].b).toUpperCase();ht.textContent=`Основание ${c.u[f].b} → ${c.u[t].b}`;ag.innerHTML=Object.keys(c.u).map(k=>`<div class="aitem"><span>${c.u[k].n}</span><span class="aval">${num.toString(c.u[k].b).toUpperCase()}</span></div>`).join('');return}const v=parseFloat(iv.value.replace(',','.'));if(isNaN(v)){ov.value='0';ag.innerHTML='';return}const b=v*c.u[f].r;ov.value=fmt(b/c.u[t].r);ht.textContent=`1 ${f} = ${fmt(c.u[f].r/c.u[t].r)} ${t}`;ag.innerHTML=Object.keys(c.u).map(k=>`<div class="aitem"><span>${c.u[k].n}</span><span class="aval">${fmt(b/c.u[k].r)}</span></div>`).join('')}
+function cp(){navigator.clipboard.writeText(ov.value);const b=document.getElementById('cBtn');b.textContent='Скопировано!';setTimeout(()=>b.textContent='Скопировать',1200)}
+init();rates();
 </script>
 </body>
 </html>
