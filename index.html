@@ -38,7 +38,7 @@ select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10p
 <body>
 <div class="app">
 <h1>SUPER CONVERTER</h1>
-<p class="sub">Мгновенный перевод любых величин</p>
+<p class="sub" id="subStatus">Актуальные курсы НБРБ + перевод величин</p>
 <div class="tabs" id="tabs"></div>
 <div class="box">
 <div class="row">
@@ -64,7 +64,7 @@ select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10p
 </div>
 <script>
 const data={
-currency:{name:"💱 Валюты",units:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.25},EUR:{n:"EUR (Евро)",r:3.52},RUB:{n:"RUB (Рос. руб)",r:0.034},PLN:{n:"PLN (Злотые)",r:0.81}}},
+currency:{name:"💱 Валюты",units:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.0221},EUR:{n:"EUR (Евро)",r:3.2985},RUB:{n:"RUB (Рос. руб)",r:0.036621},PLN:{n:"PLN (Злотые)",r:0.74133}}},
 memory:{name:"💾 Память",units:{B:{n:"Байт (B)",r:1},KB:{n:"Килобайт (KB)",r:1024},MB:{n:"Мегабайт (MB)",r:1048576},GB:{n:"Гигабайт (GB)",r:1073741824},TB:{n:"Терабайт (TB)",r:1099511627776}}},
 length:{name:"📏 Длина",units:{mm:{n:"Миллиметры",r:0.001},cm:{n:"Сантиметры",r:0.01},m:{n:"Метры",r:1},km:{n:"Километры",r:1000},in:{n:"Дюймы (in)",r:0.0254},ft:{n:"Футы (ft)",r:0.3048},mi:{n:"Мили (mi)",r:1609.34}}},
 weight:{name:"⚖️ Вес",units:{g:{n:"Граммы",r:0.001},kg:{n:"Килограммы",r:1},t:{n:"Тонны",r:1000},lb:{n:"Фунты (lb)",r:0.453592},oz:{n:"Унции (oz)",r:0.0283495}}},
@@ -73,9 +73,24 @@ num:{name:"💻 Код (IT)",special:true,units:{dec:{n:"Десятичная (1
 };
 
 let curCat='currency';
-const tabsEl=document.getElementById('tabs'),fromS=document.getElementById('fromSel'),toS=document.getElementById('toSel'),inV=document.getElementById('inVal'),outV=document.getElementById('outVal'),hint=document.getElementById('rateHint'),allG=document.getElementById('allGrid');
+const tabsEl=document.getElementById('tabs'),fromS=document.getElementById('fromSel'),toS=document.getElementById('toSel'),inV=document.getElementById('inVal'),outV=document.getElementById('outVal'),hint=document.getElementById('rateHint'),allG=document.getElementById('allGrid'),subEl=document.getElementById('subStatus');
 
-// Прокрутка вкладок колесиком мыши и перетаскиванием
+// Автоматическая загрузка свежих курсов из API Нацбанка РБ
+async function updateLiveRates(){
+try{
+const res=await fetch('https://nbrb.by');
+if(!res.ok)return;
+const rates=await res.json();
+rates.forEach(item=>{
+if(data.currency.units[item.Cur_Abbreviation]){
+data.currency.units[item.Cur_Abbreviation].r=item.Cur_OfficialRate/item.Cur_Scale;
+}
+});
+subEl.textContent='Курсы обновлены онлайн по НБРБ';
+if(curCat==='currency')calc();
+}catch(e){}
+}
+
 tabsEl.addEventListener('wheel',e=>{if(e.deltaY!==0){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}});
 let isDown=false,startX,scrollL;
 tabsEl.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-tabsEl.offsetLeft;scrollL=tabsEl.scrollLeft});
@@ -107,8 +122,7 @@ const t=fromS.value;fromS.value=toS.value;toS.value=t;calc();
 }
 
 function fmt(n){
-if(isNaN(n)||!isFinite(n))return'0';
-if(n===0)return'0';
+if(isNaN(n)||!isFinite(n)||n===0)return'0';
 if(Math.abs(n)>=1e12||(Math.abs(n)>0&&Math.abs(n)<0.01))return n.toExponential(2);
 return Number(n.toFixed(2)).toString();
 }
@@ -141,7 +155,7 @@ btn.textContent='Скопировано!';
 setTimeout(()=>btn.textContent='Скопировать',1200);
 }
 init();
+updateLiveRates();
 </script>
 </body>
 </html>
-
