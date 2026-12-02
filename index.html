@@ -7,17 +7,20 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#1e293b 0%,#0f172a 100%);color:#f8fafc;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
-.app{background:rgba(30,41,59,.85);backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.2);border-radius:24px;width:100%;max-width:460px;padding:24px;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.app{background:rgba(30,41,59,.85);backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.2);border-radius:24px;width:100%;max-width:460px;padding:24px;box-shadow:0 25px 50px rgba(0,0,0,.5);overflow:hidden}
 h1{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:20px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:18px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{background:#0f172a;color:#94a3b8;border:1px solid #334155;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.2s}
+.sub{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;cursor:grab;user-select:none}
+.tabs:active{cursor:grabbing}
+.tabs::-webkit-scrollbar{height:4px}
+.tabs::-webkit-scrollbar-track{background:rgba(15,23,42,.5);border-radius:4px}
+.tabs::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+.tab{background:#0f172a;color:#94a3b8;border:1px solid #334155;padding:9px 15px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:.2s}
 .tab.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8;box-shadow:0 4px 12px rgba(56,189,248,.35)}
 .box{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 input{width:100%;background:none;border:none;color:#fff;font-size:24px;font-weight:800;outline:none;font-variant-numeric:tabular-nums}
-select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:700;outline:none;cursor:pointer;max-width:155px}
+select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:700;outline:none;cursor:pointer;max-width:165px}
 .swap-wrap{display:flex;justify-content:center;margin:-6px 0 6px;position:relative;z-index:2}
 .swap{width:38px;height:38px;border-radius:50%;background:#38bdf8;color:#0f172a;border:none;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(56,189,248,.4);transition:.2s}
 .swap:active{transform:rotate(180deg) scale(.9)}
@@ -39,7 +42,7 @@ select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10p
 <div class="tabs" id="tabs"></div>
 <div class="box">
 <div class="row">
-<input type="text" id="inVal" value="1" placeholder="0" oninput="calc()">
+<input type="text" id="inVal" value="10" placeholder="0" oninput="calc()">
 <select id="fromSel" onchange="calc()"></select>
 </div>
 </div>
@@ -61,7 +64,7 @@ select{background:#1e293b;color:#f8fafc;border:1px solid #475569;padding:8px 10p
 </div>
 <script>
 const data={
-currency:{name:"💱 Валюты",units:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.25},EUR:{n:"EUR (Евро)",r:3.52},RUB:{n:"RUB (Рос. руб)",r:0.034},PLN:{n:"PLN (Злотый)",r:0.81}}},
+currency:{name:"💱 Валюты",units:{BYN:{n:"BYN (Бел. руб)",r:1},USD:{n:"USD (Доллар)",r:3.25},EUR:{n:"EUR (Евро)",r:3.52},RUB:{n:"RUB (Рос. руб)",r:0.034},PLN:{n:"PLN (Злотые)",r:0.81}}},
 memory:{name:"💾 Память",units:{B:{n:"Байт (B)",r:1},KB:{n:"Килобайт (KB)",r:1024},MB:{n:"Мегабайт (MB)",r:1048576},GB:{n:"Гигабайт (GB)",r:1073741824},TB:{n:"Терабайт (TB)",r:1099511627776}}},
 length:{name:"📏 Длина",units:{mm:{n:"Миллиметры",r:0.001},cm:{n:"Сантиметры",r:0.01},m:{n:"Метры",r:1},km:{n:"Километры",r:1000},in:{n:"Дюймы (in)",r:0.0254},ft:{n:"Футы (ft)",r:0.3048},mi:{n:"Мили (mi)",r:1609.34}}},
 weight:{name:"⚖️ Вес",units:{g:{n:"Граммы",r:0.001},kg:{n:"Килограммы",r:1},t:{n:"Тонны",r:1000},lb:{n:"Фунты (lb)",r:0.453592},oz:{n:"Унции (oz)",r:0.0283495}}},
@@ -72,6 +75,14 @@ num:{name:"💻 Код (IT)",special:true,units:{dec:{n:"Десятичная (1
 let curCat='currency';
 const tabsEl=document.getElementById('tabs'),fromS=document.getElementById('fromSel'),toS=document.getElementById('toSel'),inV=document.getElementById('inVal'),outV=document.getElementById('outVal'),hint=document.getElementById('rateHint'),allG=document.getElementById('allGrid');
 
+// Прокрутка вкладок колесиком мыши и перетаскиванием
+tabsEl.addEventListener('wheel',e=>{if(e.deltaY!==0){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}});
+let isDown=false,startX,scrollL;
+tabsEl.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-tabsEl.offsetLeft;scrollL=tabsEl.scrollLeft});
+tabsEl.addEventListener('mouseleave',()=>isDown=false);
+tabsEl.addEventListener('mouseup',()=>isDown=false);
+tabsEl.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-tabsEl.offsetLeft;tabsEl.scrollLeft=scrollL-(x-startX)*1.5});
+
 function init(){
 tabsEl.innerHTML=Object.keys(data).map(k=>`<button class="tab ${k===curCat?'active':''}" onclick="setCat('${k}')">${data[k].name}</button>`).join('');
 loadUnits();
@@ -79,7 +90,7 @@ loadUnits();
 
 function setCat(k){
 curCat=k;
-inV.value=k==='num'?'255':'1';
+inV.value=k==='num'?'255':'10';
 init();
 }
 
@@ -97,8 +108,9 @@ const t=fromS.value;fromS.value=toS.value;toS.value=t;calc();
 
 function fmt(n){
 if(isNaN(n)||!isFinite(n))return'0';
-if(Math.abs(n)>=1e12|| (Math.abs(n)>0 && Math.abs(n)<1e-6))return n.toExponential(4);
-return Number(n.toFixed(6)).toString();
+if(n===0)return'0';
+if(Math.abs(n)>=1e12||(Math.abs(n)>0&&Math.abs(n)<0.01))return n.toExponential(2);
+return Number(n.toFixed(2)).toString();
 }
 
 function calc(){
@@ -132,3 +144,4 @@ init();
 </script>
 </body>
 </html>
+
